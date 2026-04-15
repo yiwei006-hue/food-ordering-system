@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Ordering System</title>
+    <!-- Customer entry: go straight to customer (no interface selection page) -->
+    <meta http-equiv="refresh" content="0; url=customer/index.html">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .link-card {
+            background: #34495e;
+            padding: 30px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            background: #2c3e50;
+        }
+
+        .link-card.counter {
+            background: #5a6c7d;
+        }
+
+        .link-card.counter:hover {
+            background: #34495e;
+        }
+
+        .link-card.kitchen {
+            background: #7f8c8d;
+        }
+
+        .link-card.kitchen:hover {
+            background: #5a6c7d;
+        }
+
+        .link-card h2 {
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .link-card span {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Redirecting…</h1>
+        <p>If you are not redirected, open:</p>
+        <div class="links">
+            <a href="customer/index.html" class="link-card">
+                <h2>Customer</h2>
+                <span>Go to customer ordering</span>
+            </a>
+            <a href="staff/index.html" class="link-card counter">
+                <h2>Staff</h2>
+                <span>Counter & Kitchen</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

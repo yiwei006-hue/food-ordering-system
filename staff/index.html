@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff - Food Ordering System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 { color: #333; margin-bottom: 10px; font-size: 2.2em; }
+        p { color: #666; margin-bottom: 28px; font-size: 1.05em; }
+        .links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .link-card {
+            background: #5a6c7d;
+            padding: 30px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            background: #34495e;
+        }
+        .link-card.kitchen { background: #7f8c8d; }
+        .link-card.kitchen:hover { background: #5a6c7d; }
+        .link-card h2 { margin-bottom: 10px; font-size: 1.8em; }
+        .link-card span { font-size: 0.95em; opacity: 0.95; }
+        .note { margin-top: 18px; font-size: 0.92em; color: #777; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Staff Portal</h1>
+        <p>Counter and Kitchen access</p>
+
+        <div class="links">
+            <a href="../counter/index.html" class="link-card">
+                <h2>Counter</h2>
+                <span>Manage orders, payments, reports</span>
+            </a>
+
+            <a href="../kitchen/index.html" class="link-card kitchen">
+                <h2>Kitchen</h2>
+                <span>Prepare orders and update status</span>
+            </a>
+        </div>
+
+        <div class="note">Customer access is at <strong>/customer/</strong> (not shown here).</div>
+    </div>
+</body>
+</html>
+

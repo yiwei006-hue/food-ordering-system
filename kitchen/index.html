@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen - Food Ordering System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Kitchen - Order Management</h1>
+            <div class="header-controls">
+                <button class="btn-refresh" onclick="loadOrders()">Refresh</button>
+            </div>
+        </div>
+
+        <div class="orders-grid">
+            <!-- Pending Orders -->
+            <div class="order-column">
+                <h2 class="column-header pending">Pending Orders</h2>
+                <div class="orders-list" id="pending-orders">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Preparing Orders -->
+            <div class="order-column">
+                <h2 class="column-header preparing">Preparing Orders</h2>
+                <div class="orders-list" id="preparing-orders">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Ready Orders -->
+            <div class="order-column">
+                <h2 class="column-header ready">Ready Orders</h2>
+                <div class="orders-list" id="ready-orders">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

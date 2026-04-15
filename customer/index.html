@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer - Select Table</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="section active">
+            <div class="qr-container">
+                <h1>Select Table</h1>
+                <p>Please enter your table number to start ordering (e.g. T01, T02).</p>
+
+                <div class="qr-input-group">
+                    <input type="text" id="table-number-input" placeholder="Enter table number (e.g. T01)" />
+                    <button id="continue-btn">Continue</button>
+                </div>
+
+                <p class="demo-note">Demo: Try entering "T01"</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function goToMenuByTableNumber() {
+            const input = document.getElementById('table-number-input');
+            const raw = (input?.value || '').trim();
+            if (!raw) {
+                alert('Please enter your table number.');
+                return;
+            }
+
+            const tableNumber = raw.toUpperCase();
+
+            try {
+                const res = await fetch(`../api/get_table.php?table_number=${encodeURIComponent(tableNumber)}`);
+                const data = await res.json();
+
+                if (!data.success || !data.table || !data.table.id) {
+                    alert('Table not found. Please check your table number.');
+                    return;
+                }
+
+                window.location.href = `menu.php?table_id=${encodeURIComponent(data.table.id)}`;
+            } catch (e) {
+                console.error(e);
+                alert('Error connecting to server. Please try again.');
+            }
+        }
+
+        document.getElementById('continue-btn')?.addEventListener('click', goToMenuByTableNumber);
+        document.getElementById('table-number-input')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') goToMenuByTableNumber();
+        });
+    </script>
+</body>
+</html>
